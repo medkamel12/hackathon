@@ -2,7 +2,7 @@
 
 import { SignInButton, SignUpButton, UserButton, useUser } from '@clerk/nextjs';
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Paste your YouTube video ID here (the part after v= in the link). Leave empty to show a placeholder.
@@ -93,6 +93,17 @@ export default function Home() {
                 Contact
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-600 transition-all duration-300 group-hover:w-full"></span>
               </a>
+                          <a href="#rewards" className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+                Rewards
+              </a>
+              <Link href="/shop" className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+                Sensor
+              </Link>
+              {user && (
+                <Link href="/map" className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+                  Map
+                </Link>
+              )}
             </div>
             
             {/* Auth Buttons - Desktop */}
@@ -166,6 +177,18 @@ export default function Home() {
                 Contact
               </a>
               
+              <a href="#rewards" className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium py-2">
+                Rewards
+              </a>
+              <Link href="/shop" className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium py-2">
+                Sensor
+              </Link>
+              {user && (
+                <Link href="/map" className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium py-2">
+                  Live map
+                </Link>
+              )}
+
               <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
                 {user ? (
                   <div className="flex flex-col space-y-3">
@@ -516,6 +539,102 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Map & Rewards Section */}
+      <section id="rewards" className="py-24 bg-gradient-to-br from-green-50 to-indigo-50 dark:from-gray-900 dark:to-indigo-900/20">
+        <div className="container mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <div className="inline-flex items-center px-4 py-2 bg-green-100 dark:bg-green-900/30 rounded-full text-green-700 dark:text-green-300 text-sm font-medium mb-6">
+              Smarter for everyone
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+              Recycle. Scan. <span className="bg-gradient-to-r from-green-600 to-indigo-600 bg-clip-text text-transparent">Get rewarded.</span>
+            </h2>
+            <p className="text-gray-600 dark:text-gray-300 max-w-3xl mx-auto text-xl leading-relaxed">
+              Collectors always know which bins to empty first, and citizens win real prizes for recycling.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="rounded-2xl bg-white dark:bg-gray-800 shadow-lg p-8"
+            >
+              <div className="text-5xl mb-4">🗺️</div>
+              <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-3">For collectors</h3>
+              <p className="text-gray-600 dark:text-gray-300 mb-4">
+                A live GPS map shows every bin and how full it is. Get an optimized route to the bins that need
+                emptying, and open it in Google Maps with one tap.
+              </p>
+              <ul className="text-sm text-gray-500 dark:text-gray-400 space-y-2 mb-6">
+                <li>✓ Live fill levels from the sensors</li>
+                <li>✓ Fullest bins first, shortest route</li>
+                <li>✓ Mark bins as collected</li>
+              </ul>
+              {user ? (
+                <Link href="/map" className="inline-block rounded-xl bg-indigo-600 text-white px-6 py-3 font-semibold hover:bg-indigo-700">
+                  Open the live map
+                </Link>
+              ) : (
+                <SignInButton mode="modal" fallbackRedirectUrl="/map" signUpFallbackRedirectUrl="/role-selection">
+                  <button className="rounded-xl bg-indigo-600 text-white px-6 py-3 font-semibold hover:bg-indigo-700">
+                    Sign in to see the map
+                  </button>
+                </SignInButton>
+              )}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="rounded-2xl bg-white dark:bg-gray-800 shadow-lg p-8"
+            >
+              <div className="text-5xl mb-4">🎁</div>
+              <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-3">For citizens</h3>
+              <p className="text-gray-600 dark:text-gray-300 mb-4">
+                Drop your waste in a Smart Bin, scan the QR code on it and collect points. Trade them for prizes
+                that help the planet.
+              </p>
+              <div className="flex flex-wrap gap-2 text-sm mb-6">
+                {['🌳 Trees', '🪴 Plants', '👕 Clothes', '🧴 Eco gear'].map((t) => (
+                  <span key={t} className="rounded-full bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 px-3 py-1">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              {user ? (
+                <Link href="/rewards" className="inline-block rounded-xl bg-green-600 text-white px-6 py-3 font-semibold hover:bg-green-700">
+                  See the rewards
+                </Link>
+              ) : (
+                <SignUpButton mode="modal" fallbackRedirectUrl="/role-selection" signInFallbackRedirectUrl="/rewards">
+                  <button className="rounded-xl bg-green-600 text-white px-6 py-3 font-semibold hover:bg-green-700">
+                    Join and start earning
+                  </button>
+                </SignUpButton>
+              )}
+            </motion.div>
+          </div>
+
+          <p className="text-center mt-10 text-gray-600 dark:text-gray-300">
+            Want to make your own bins smart?{' '}
+            <Link href="/shop" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+              Get the sensor →
+            </Link>
+          </p>
+        </div>
+      </section>
+
       {/* Pricing Section */}
       <section id="pricing" className="py-24 bg-white dark:bg-gray-900">
         <div className="container mx-auto px-6">
@@ -695,8 +814,8 @@ export default function Home() {
               <ul className="space-y-2 text-sm text-gray-400">
                 <li><a href="#features" className="hover:text-white transition-colors">Features</a></li>
                 <li><a href="#pricing" className="hover:text-white transition-colors">Pricing</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">API</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Integrations</a></li>
+                <li><a href="/shop" className="hover:text-white transition-colors">Sensor</a></li>
+                <li><a href="#rewards" className="hover:text-white transition-colors">Rewards</a></li>
               </ul>
             </div>
             

@@ -65,3 +65,19 @@ Admins are the emails listed in `ADMIN_EMAILS`, or users whose `publicMetadata.r
 
 Import the repo, add the same environment variables from `.env.example`, deploy.
 Then add your `*.vercel.app` URL in the Clerk Dashboard under Domains.
+
+
+## Map, QR rewards and sensors
+
+| Page | Who | What |
+|---|---|---|
+| `/map` | everyone signed in | Live bin map. Workers/admins get route planning and "Mark collected". |
+| `/scan/<binId>?t=<code>` | signed in | Opened by scanning a bin's QR code. Gives 10 points. |
+| `/rewards` | signed in | Points balance, prizes, leaderboard. |
+| `/admin/bins` | admin | Add bins on the map, print QR codes. |
+| `/admin/orders` | admin | Prepare and deliver reward orders. |
+| `/shop` | public | Sensor product page. |
+
+- Points and orders are stored in each user's private Clerk metadata (no database).
+- Bins are demo data until you connect **Upstash Redis** (Vercel -> Storage). Sensors then update them through `POST /api/sensor/readings`.
+- Edit the prizes in `src/lib/rewards.ts`, the demo bins in `src/lib/bins.ts`, the product in `src/app/shop/page.tsx`.

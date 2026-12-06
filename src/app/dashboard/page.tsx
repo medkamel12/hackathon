@@ -132,6 +132,62 @@ export default function DashboardPage() {
             </p>
           </div>
 
+          {/* Quick actions */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+            <Link
+              href="/map"
+              className="flex items-center gap-4 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white p-5 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all"
+            >
+              <span className="text-3xl">🗺️</span>
+              <span>
+                <span className="block font-semibold">
+                  {userData.role === UserRole.SANITATION_WORKER ? 'Live map & route' : 'Find a Smart Bin'}
+                </span>
+                <span className="block text-sm text-indigo-100">
+                  {userData.role === UserRole.SANITATION_WORKER
+                    ? 'See which bins are full and where to go'
+                    : 'Bins near you, with live fill levels'}
+                </span>
+              </span>
+            </Link>
+            {userData.role !== UserRole.SANITATION_WORKER && (
+              <Link
+                href="/rewards"
+                className="flex items-center gap-4 rounded-xl bg-gradient-to-br from-green-600 to-emerald-500 text-white p-5 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all"
+              >
+                <span className="text-3xl">🎁</span>
+                <span>
+                  <span className="block font-semibold">My points &amp; rewards</span>
+                  <span className="block text-sm text-green-100">Scan a bin&apos;s QR code to earn points</span>
+                </span>
+              </Link>
+            )}
+            {userData.role === UserRole.ADMIN && (
+              <>
+                <Link
+                  href="/admin/bins"
+                  className="flex items-center gap-4 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white p-5 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all"
+                >
+                  <span className="text-3xl">🧾</span>
+                  <span>
+                    <span className="block font-semibold">Bins &amp; QR codes</span>
+                    <span className="block text-sm text-gray-500 dark:text-gray-400">Add bins, print QR codes, connect sensors</span>
+                  </span>
+                </Link>
+                <Link
+                  href="/admin/orders"
+                  className="flex items-center gap-4 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white p-5 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all"
+                >
+                  <span className="text-3xl">📦</span>
+                  <span>
+                    <span className="block font-semibold">Reward orders</span>
+                    <span className="block text-sm text-gray-500 dark:text-gray-400">Prepare and deliver prizes</span>
+                  </span>
+                </Link>
+              </>
+            )}
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Role-specific stats cards */}
             {userData.role === UserRole.SANITATION_WORKER ? (

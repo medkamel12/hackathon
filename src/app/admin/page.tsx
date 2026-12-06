@@ -131,6 +131,18 @@ export default function AdminPage() {
               >
                 Back to Dashboard
               </Link>
+              <Link
+                href="/admin/bins"
+                className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >
+                Bins &amp; QR
+              </Link>
+              <Link
+                href="/admin/orders"
+                className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >
+                Reward orders
+              </Link>
               <span className="text-gray-600 dark:text-gray-300">
                 Welcome, {userData.firstName || user.emailAddresses[0].emailAddress}!
               </span>
